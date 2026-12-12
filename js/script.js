@@ -1,6 +1,4 @@
-// Ogni destinazione è scritta così: "Nome|Data" (la data è facoltativa).
-// "regioni" contiene le destinazioni. Se il nome della regione è "", non viene mostrato.
-// "pos" sono le coordinate del segnaposto del paese [lat, lng].
+// Ogni destinazione: "Nome|Data" (la data è facoltativa)
 const paese = (nome, pos, regioni) => ({ nome, pos, regioni });
 
 const viaggi = [
@@ -82,14 +80,12 @@ const viaggi = [
   ]}
 ];
 
-// ---------- MAPPA ----------
 const mappa = L.map("mappa").setView([25, 10], 2);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 18,
   attribution: "&copy; OpenStreetMap contributors"
 }).addTo(mappa);
 
-// ---------- LISTA CLICCABILE ----------
 const contenitore = document.getElementById("lista-viaggi");
 
 function voce(testo) {
@@ -107,7 +103,6 @@ viaggi.forEach(function (gruppo) {
     }
     contenuto += `<details class="viaggio"><summary>${p.nome}</summary>${regioni}</details>`;
 
-    // Un segnaposto per paese, con il colore del continente
     L.circleMarker(p.pos, { radius: 8, color: "white", weight: 2, fillColor: gruppo.colore, fillOpacity: 1 })
       .addTo(mappa)
       .bindPopup(`<strong>${p.nome}</strong>`);
