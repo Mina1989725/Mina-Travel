@@ -1,38 +1,68 @@
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  background-color: #f5f5f5;
-  color: #333;
-}
+// Elenco dei viaggi, divisi per regione.
+// Per aggiungere un paese: copia un blocco { ... } dentro "paesi" e cambia i dati.
+// lat e lng sono le coordinate (tasto destro su Google Maps, poi clic sui numeri per copiarli).
+const viaggi = [
+  {
+    regione: "South America",
+    paesi: [
+      { nome: "Argentina", quando: "November 2025", citta: "Buenos Aires", lat: -34.6037, lng: -58.3816 },
+      { nome: "Brazil", quando: "November 2025", citta: "Rio de Janeiro", lat: -22.9068, lng: -43.1729 },
+      { nome: "Paraguay", quando: "November 2025", citta: "Asunción", lat: -25.2637, lng: -57.5759 }
+    ]
+  },
+  {
+    regione: "Europe",
+    paesi: [
+      { nome: "Spain", quando: "Write the date here", citta: "Barcelona", lat: 41.3874, lng: 2.1686 }
+    ]
+  }
+];
 
-header {
-  background-color: #2a7f9e;
-  color: white;
-  text-align: center;
-  padding: 40px 20px;
-}
+// ---------- LISTA CLICCABILE ----------
 
-main {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 20px;
-}
+// Punto della pagina dove mostriamo i viaggi
+const contenitore = document.getElementById("lista-viaggi");
 
-.viaggio {
-  background-color: white;
-  border-radius: 10px;
-  padding: 20px;
-  margin-bottom: 20px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-}
+// Per ogni regione creiamo una voce cliccabile
+viaggi.forEach(function (gruppo) {
+  let contenuto = "";
 
-.viaggio h3 {
-  margin-top: 0;
-  color: #2a7f9e;
-}
+  // Dentro la regione aggiungiamo ogni paese
+  gruppo.paesi.forEach(function (paese) {
+    contenuto += `
+      <div class="paese">
+        <h4>${paese.nome}</h4>
+        <p><strong>When:</strong> ${paese.quando}</p>
+        <p><strong>City:</strong> ${paese.citta}</p>
+      </div>
+    `;
+  });
 
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #777;
-}
+  // Mostriamo la regione nella pagina
+  contenitore.innerHTML += `
+    <details class="viaggio">
+      <summary>${gruppo.regione}</summary>
+      ${contenuto}
+    </details>
+  `;
+});
+
+// ---------- MAPPA ----------
+
+// Creiamo la mappa del mondo (centro [20, 0], zoom 2)
+const mappa = L.map("mappa").setView([20, 0], 2);
+
+// Carichiamo le immagini della mappa da OpenStreetMap
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 18,
+  attribution: "&copy; OpenStreetMap contributors"
+}).addTo(mappa);
+
+// Per ogni paese mettiamo un segnaposto sulla mappa
+viaggi.forEach(function (gruppo) {
+  gruppo.paesi.forEach(function (paese) {
+    L.marker([paese.lat, paese.lng])
+      .addTo(mappa)
+      .bindPopup(`<strong>${paese.nome}</strong><br>${paese.citta}<br>${paese.quando}`);
+  });
+});
