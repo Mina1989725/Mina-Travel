@@ -5,7 +5,6 @@ body {
   color: #2b2150;
 }
 h1, h2, h3, summary { font-family: "Fredoka", Arial, sans-serif; }
-
 header {
   background: linear-gradient(120deg, #e0246f, #7b2ff7 55%, #0077c8);
   color: white;
@@ -15,17 +14,13 @@ header {
 }
 header h1 { font-size: clamp(2rem, 6vw, 3.6rem); margin: 0; }
 header p { font-size: 1.3rem; margin: 10px 0 0; }
-
 main { max-width: 900px; margin: 0 auto; padding: 20px; }
 h2 { color: #7b2ff7; font-size: 1.9rem; }
-
 #mappa {
   height: 420px;
   border: 5px solid #7b2ff7;
   border-radius: 16px;
 }
-
-/* Un colore per ogni continente */
 .continente { margin-bottom: 32px; }
 .continente h3 {
   background: var(--colore);
@@ -34,7 +29,6 @@ h2 { color: #7b2ff7; font-size: 1.9rem; }
   border-radius: 30px;
   font-size: 1.5rem;
 }
-
 .viaggio {
   background: white;
   border-left: 10px solid var(--colore);
@@ -49,7 +43,6 @@ h2 { color: #7b2ff7; font-size: 1.9rem; }
   color: var(--colore);
 }
 summary:focus-visible { outline: 3px solid #ffc400; }
-
 .regione h4 {
   margin: 16px 0 6px;
   border-bottom: 3px dotted var(--colore);
