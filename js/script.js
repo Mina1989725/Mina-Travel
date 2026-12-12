@@ -1,5 +1,3 @@
-const CARTO_KEY = "INCOLLA_QUI_LA_TUA_CHIAVE";
-
 // Ogni destinazione: "Nome|Data|latitudine|longitudine" (la data può essere vuota)
 const viaggi = [
   { continente: "South America", colore: "#00804a", paesi: {
@@ -85,10 +83,10 @@ const viaggi = [
   }}
 ];
 
-const mappa = L.map("mappa").setView([30, 10], 2);
-L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=" + CARTO_KEY, {
-  maxZoom: 19,
-  attribution: "&copy; OpenStreetMap contributors &copy; CARTO"
+const mappa = L.map("mappa", { minZoom: 2 }).setView([30, 10], 2);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+  maxZoom: 18,
+  attribution: "Tiles &copy; Esri"
 }).addTo(mappa);
 
 const contenitore = document.getElementById("lista-viaggi");
