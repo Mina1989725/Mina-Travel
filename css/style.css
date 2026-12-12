@@ -61,10 +61,3 @@ summary:focus-visible { outline: 3px solid #ffc400; }
 }
 li::marker { color: var(--colore); }
 .data { color: #66607d; font-size: 0.9rem; }
-
-footer {
-  background: #2b2150;
-  color: white;
-  text-align: center;
-  padding: 20px;
-}
