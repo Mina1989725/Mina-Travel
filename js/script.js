@@ -52,7 +52,7 @@ const viaggi = [
       "Piedmont": ["Turin|July 2017"],
       "Sardinia": ["Porto Cervo|September 2024", "Cagliari|September 2024", "Olbia", "Golfo Aranci"],
       "Sicily": ["Siracusa|Summer 2013", "Avola", "Noto", "Portopalo", "Fontane Bianche", "Messina|October 2013", "Catania|October 2013", "Taormina|October 2013", "Palermo", "Mondello"],
-      "Tuscany": ["Florence", "Forte dei Marmi|September 2020", "Pietrasanta|September 2020", "Viareggio|September 2020"],
+      "Tuscany": ["Florence|September 2019", "Forte dei Marmi|September 2020", "Pietrasanta|September 2020", "Viareggio|September 2020"],
       "Veneto": ["Venice|March 2017", "Verona|March 2017"],
       "Vatican City (independent state)": ["Vatican City|February 2025"]
     }),
