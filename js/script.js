@@ -1,3 +1,5 @@
+const CARTO_KEY = "INCOLLA_QUI_LA_TUA_CHIAVE";
+
 // Ogni destinazione: "Nome|Data|latitudine|longitudine" (la data può essere vuota)
 const viaggi = [
   { continente: "South America", colore: "#00804a", paesi: {
@@ -84,12 +86,13 @@ const viaggi = [
 ];
 
 const mappa = L.map("mappa").setView([30, 10], 2);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 18,
-  attribution: "&copy; OpenStreetMap contributors"
+L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=" + CARTO_KEY, {
+  maxZoom: 19,
+  attribution: "&copy; OpenStreetMap contributors &copy; CARTO"
 }).addTo(mappa);
 
 const contenitore = document.getElementById("lista-viaggi");
+const pallini = [];
 
 viaggi.forEach(function (gruppo) {
   let contenuto = "";
@@ -102,12 +105,14 @@ viaggi.forEach(function (gruppo) {
 
       citta.forEach(function (testo) {
         const [nome, data, lat, lng] = testo.split("|");
-        voci += `<li>${nome}${data ? ` <span class="data">(${data})</span>` : ""}</li>`;
 
-        // Un puntino per ogni città
-        L.circleMarker([Number(lat), Number(lng)], { radius: 5, color: "white", weight: 1, fillColor: gruppo.colore, fillOpacity: 1 })
+        // Un pallino per ogni città
+        const pallino = L.circleMarker([Number(lat), Number(lng)], { radius: 5, color: "white", weight: 1, fillColor: gruppo.colore, fillOpacity: 1 })
           .addTo(mappa)
           .bindPopup(`<strong>${nome}</strong><br>${paese}${data ? `<br>${data}` : ""}`);
+
+        const numero = pallini.push(pallino) - 1;
+        voci += `<li><button class="citta" data-numero="${numero}">${nome}</button>${data ? ` <span class="data">(${data})</span>` : ""}</li>`;
       });
 
       blocchi += `<div class="regione">${regione ? `<h4>${regione}</h4>` : ""}<ul>${voci}</ul></div>`;
@@ -121,4 +126,14 @@ viaggi.forEach(function (gruppo) {
       <h3>${gruppo.continente}</h3>
       ${contenuto}
     </section>`;
+});
+
+// Clic su una città: la mappa si avvicina al suo pallino
+contenitore.addEventListener("click", function (evento) {
+  const bottone = evento.target.closest(".citta");
+  if (!bottone) return;
+  const pallino = pallini[bottone.dataset.numero];
+  mappa.setView(pallino.getLatLng(), 11);
+  pallino.openPopup();
+  document.getElementById("mappa").scrollIntoView({ behavior: "smooth" });
 });
